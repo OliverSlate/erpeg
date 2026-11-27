@@ -7,6 +7,7 @@ namespace erpeg.Classes
     {
         //public event Action<Pickup> PickedUp;
         //public event Action PlayerHurt;
+        /*
         public void Resolve(GameWorld world)
         {
             foreach (Projectile projectile in world.Projectiles)
@@ -61,5 +62,6 @@ namespace erpeg.Classes
                 }
             }
         }
+        */
     }
 }

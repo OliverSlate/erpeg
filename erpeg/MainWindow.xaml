@@ -5,10 +5,43 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:erpeg"
         mc:Ignorable="d"
-        Title="MainWindow" Height="900" Width="1600">
+        Title="MainWindow" Height="896" Width="1600"
+        FontFamily="Resources/Fonts/#Chelsea mARKET">
+    <Window.Resources>
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#66000000" />
+            <Setter Property="Foreground" Value="#FFD8D8D8" />
+            <Setter Property="FontSize" Value="48"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#66101010" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#66151515"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid x:Name="Menu" Visibility="Visible">
-            
+            <Grid.Background>
+                <ImageBrush ImageSource="/Resources/background.png"/>
+            </Grid.Background>
+            <TextBlock Foreground="#FFD8D8D8" FontSize="72" Margin="64,64,0,0">ULTIMATE RPG GAME</TextBlock>
+            <StackPanel Width="400" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="64,0,0,0">
+                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Play</Button>
+                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Options</Button>
+                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Quit</Button>
+            </StackPanel>
         </Grid>
         <Grid x:Name="Game">
             <Canvas x:Name="GameCanvas" Background="#242424" Visibility="Hidden"></Canvas>

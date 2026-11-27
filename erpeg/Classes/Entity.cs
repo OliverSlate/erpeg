@@ -65,40 +65,12 @@ namespace erpeg.Classes
         public double fireCooldownRemaining;
         public double fireInterval;
         public float projectileSpeed;
-        public Direction horizontalDir = Direction.Right;
         public bool movingDown = false;
         public float dropStartY;
         public Enemy() : base() => dropStartY = position.Y;
         public virtual void Update(double dT, double canvasWidth, double canvasHeight)
         {
-            if (position.Y > canvasHeight - dimensions.height - 12) OnReachedEnd();
-            if (fireCooldownRemaining > 0) fireCooldownRemaining -= dT;
-            if (movingDown)
-            {
-                position.Y += speed * (float)dT;
-                if (position.Y >= dropStartY + 51)
-                {
-                    position.Y = dropStartY + 51;
-                    movingDown = false;
-                }
-                return;
-            }
-            position.X += speed * (int)horizontalDir * (float)dT;
-            if (position.X > canvasWidth - dimensions.width - 12 || position.X < 12)
-            {
-                position.X = Math.Clamp(position.X, 12f, (float)canvasWidth - 63f);
-                horizontalDir = horizontalDir == Direction.Right ? Direction.Left : Direction.Right;
-                dropStartY = position.Y;
-                movingDown = true;
-            }
-        }
-        public virtual List<EnemyProjectile> TryShoot()
-        {
-            if (fireCooldownRemaining > 0) return null;
-            fireCooldownRemaining = fireInterval;
-            PointF projectilePos = new(position.X + 25, position.Y + 51);
-            EnemyProjectile projectile = new(projectilePos, projectileSpeed);
-            return [projectile];
+            
         }
     }
     internal class Kimi : Enemy {
@@ -152,7 +124,6 @@ namespace erpeg.Classes
             fireInterval = 0;
             fireCooldownRemaining = 0;
         }
-        public override List<EnemyProjectile> TryShoot() => null;
     }
     internal class Boss : Enemy {
         public float sideFireInterval = 3;
@@ -168,32 +139,10 @@ namespace erpeg.Classes
             fireInterval = Math.Max(random.NextDouble() * 1.5f, 0.35f);
             fireCooldownRemaining = fireInterval;
         }
-        public override List<EnemyProjectile> TryShoot()
-        {
-            List<EnemyProjectile> list = [];
-            if (fireCooldownRemaining < 0)
-            {
-                fireCooldownRemaining = fireInterval;
-                PointF projectilePos = new((position.X + (position.X + dimensions.width)) / 2, position.Y + dimensions.height);
-                EnemyProjectile projectile = new(projectilePos, projectileSpeed);
-                list.Add(projectile);
-            }
-            if (sideFireCooldown < 0)
-            {
-                sideFireCooldown = sideFireInterval;
-                PointF leftProjPos = new((position.X + (dimensions.width / 6)), position.Y + dimensions.height);
-                EnemyProjectile leftProj = new(leftProjPos, projectileSpeed - 50);
-                PointF rightProjPos = new((position.X + (dimensions.width * 0.833f)), position.Y + dimensions.height);
-                EnemyProjectile rightProj = new(rightProjPos, projectileSpeed - 50);
-                list.Add(leftProj);
-                list.Add(rightProj);
-            }  
-            return list.Count > 0 ? list : null;
-        }
+       
         public override void Update(double dT, double canvasWidth, double canvasHeight)
         {
-            base.Update(dT, canvasWidth, canvasHeight);
-            sideFireCooldown -= (float)dT;
+           
         }
     }
     internal class Player : Damageable
@@ -214,36 +163,20 @@ namespace erpeg.Classes
         {
             health = 3;
             maxHealth = 5;
-            this.flags = flags;
-            speed = (flags & (int)Flags.SUPER_SPEED) > 0 ? 1600 : 400;
-            invincible = (flags & (int)Flags.INVINCIBLE) > 0;
-            fireInterval = (flags & (int)Flags.FAST_ATTACK) > 0 ? 0.01f : 0.7f;
             skinFrames = [LoadBrush("Resources/Images/player.png")];
-        }
-        public PlayerProjectile TryShoot()
-        {
-            if (fireCooldownRemaining > 0) return null;
-            fireCooldownRemaining = fireInterval;
-            PointF projectilePos = new(position.X + 21, position.Y - 16);
-            PlayerProjectile projectile = new(projectilePos, projectileSpeed);
-            return projectile;
         }
         public void Update(double dT)
         {
-            if (fastShootTimer > 0) fireInterval = 0.2f; 
-            else fireInterval = (flags & (int)Flags.FAST_ATTACK) > 0 ? 0.01f : 0.7f;
 
-            if (fireCooldownRemaining > 0) fireCooldownRemaining -= dT;
-            if (fastShootTimer > 0) fastShootTimer -= dT;
         }
         public void Move(double dT, HashSet<Key> keysDown, double width, double height)
         {
             //get movement vector
             Movement movement = new();
-            if (keysDown.Contains(Key.W)) movement.y += (int)Direction.Up;
-            if (keysDown.Contains(Key.S)) movement.y += (int)Direction.Down;
-            if (keysDown.Contains(Key.A)) movement.x += (int)Direction.Left;
-            if (keysDown.Contains(Key.D)) movement.x += (int)Direction.Right;
+            if (keysDown.Contains(Key.W)) movement.y += -1;
+            if (keysDown.Contains(Key.S)) movement.y += 1;
+            if (keysDown.Contains(Key.A)) movement.x += -1;
+            if (keysDown.Contains(Key.D)) movement.x += 1;
 
             //normalize
             double len = Math.Sqrt(movement.x * movement.x + movement.y * movement.y);
@@ -268,25 +201,6 @@ namespace erpeg.Classes
                 else health--;
                 if (health == 0) Die();
                 dmg--;
-            }
-        }
-        public void PickUp(Pickup pickup)
-        {
-            switch (pickup.type)
-            {
-                case PickUpType.FastShoot:
-                    fastShootTimer += 5;
-                    break;
-                case PickUpType.BonusPoints:
-                    break;
-                case PickUpType.BonusHealth:
-                    Heal();
-                    break;
-                case PickUpType.BonusShield:
-                    AddShield();
-                    break;
-                default:
-                    break;
             }
         }
         public void Heal()

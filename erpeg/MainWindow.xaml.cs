@@ -20,12 +20,14 @@ namespace erpeg
         private readonly GameStateManager gameState = new();
         private readonly AudioEngine audio = new();
         private readonly SoundHandler soundHandler;
-        private readonly GameSession gameSession;
+        private readonly GameSession gameSession = new();
+        private const int tilesX = 25;
+        private const int tilesY = 14;
         public MainWindow()
         {
             InitializeComponent();
             soundHandler = new SoundHandler(gameState, audio);
-            gameSession = new(gameState, GameCanvas, sfxType => audio.PlaySfx(sfx[sfxType]));
+            //gameSession = new(gameState, GameCanvas, sfxType => audio.PlaySfx(sfx[sfxType]));
 
             Focusable = true;
             Focus();
@@ -43,7 +45,7 @@ namespace erpeg
             double deltaTime = lastRender == TimeSpan.Zero ? 0 : (args.RenderingTime - lastRender).TotalSeconds;
             lastRender = args.RenderingTime;
             deltaTime = Math.Min(deltaTime, 0.05); //get a minimum for the same reason basically
-            gameSession.Update(deltaTime, keysDown);
+            //gameSession.Update(deltaTime, keysDown);
         }
         private void OnKeyDown(object sender, KeyEventArgs e) => keysDown.Add(e.Key);
         private void OnKeyUp(object sender, KeyEventArgs e) => keysDown.Remove(e.Key);
