@@ -8,4 +8,27 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Resources\Audio\loss.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Audio\loss.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\Enemy1\" />
+    <Folder Include="Resources\Enemy2\" />
+    <Folder Include="Resources\Enemy3\" />
+    <Folder Include="Resources\Items\" />
+    <Folder Include="Resources\Player\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
 </Project>
