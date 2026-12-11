@@ -45,12 +45,15 @@
                 <Button x:Name="Options" Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10" Click="Options_Click">Options</Button>
                 <Button x:Name="Quit" Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10" Click="Quit_Click">Quit</Button>
             </StackPanel>
-            <Grid x:Name="OptionsGrid" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1100" Height="600" Visibility="Hidden">
-                <TextBlock FontSize="72">Testicle</TextBlock>
+            <Grid x:Name="OptionsGrid" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1100" Height="600" Visibility="Hidden" Background="#66000000" Margin="0,100,0,0">
+                <TextBlock Foreground="#FFD8D8D8" FontSize="72" Margin="10,0,0,0">Options</TextBlock>
+                <Button Style="{StaticResource MenuButtonStyle}" HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom" Width="120" Height="65" Margin="0,0,10,10"
+                        Click="OptReturn_Click">Back</Button>
             </Grid>
         </Grid>
-        <Grid x:Name="Game">
-            <Canvas x:Name="GameCanvas" Background="#242424" Visibility="Hidden"></Canvas>
+        <Grid x:Name="Game"  Visibility="Hidden">
+            <Canvas x:Name="GameCanvas" Background="#242424"></Canvas>
         </Grid>
     </Grid>
 </Window>

@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace SpaceInvaders.Classes
+namespace erpeg.Classes
 {
     internal class CanvasRenderer
     {

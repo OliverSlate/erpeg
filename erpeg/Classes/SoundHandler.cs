@@ -27,9 +27,6 @@ namespace erpeg.Classes
             string track = newState switch
             {
                 State.Menu => "Resources/Audio/mainmenu.wav",
-                State.Wave => "Resources/Audio/game.wav",
-                State.BossWave => "Resources/Audio/game.wav",
-                State.Loss => "Resources/Audio/loss.wav",
                 _ => throw new ArgumentOutOfRangeException()
             };
             audio.PlayMusic(track);

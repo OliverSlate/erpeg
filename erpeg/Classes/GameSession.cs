@@ -1,5 +1,4 @@
 ﻿using NAudio.Wave;
-using SpaceInvaders.Classes;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -26,7 +25,6 @@ namespace erpeg.Classes
         public GameSession(
             GameStateManager stateManager,
             Canvas canvas,
-            int highScore,
             Action<SFX> playSfx)
         {
             this.stateManager = stateManager;

@@ -20,14 +20,14 @@ namespace erpeg
         private readonly GameStateManager gameState = new();
         private readonly AudioEngine audio = new();
         private readonly SoundHandler soundHandler;
-        private readonly GameSession gameSession = new();
+        private readonly GameSession gameSession;
         private const int tilesX = 25;
         private const int tilesY = 14;
         public MainWindow()
         {
             InitializeComponent();
             soundHandler = new SoundHandler(gameState, audio);
-            //gameSession = new(gameState, GameCanvas, sfxType => audio.PlaySfx(sfx[sfxType]));
+            gameSession = new(gameState, GameCanvas, sfxType => audio.PlaySfx(sfx[sfxType]));
 
             Focusable = true;
             Focus();
@@ -61,6 +61,11 @@ namespace erpeg
         private void Play_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+        private void OptReturn_Click(object sender, RoutedEventArgs e)
+        {
+            MenuButtons.Visibility = Visibility.Visible;
+            OptionsGrid.Visibility = Visibility.Hidden;
         }
     }
 }
