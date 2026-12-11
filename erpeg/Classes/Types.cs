@@ -4,6 +4,12 @@ using System.Text;
 
 namespace erpeg.Classes
 {
+    public enum TileType
+    {
+        Floor,
+        Wall,
+        Door
+    }
     public enum SFX
     {
         Walk,
@@ -14,9 +20,9 @@ namespace erpeg.Classes
     public enum State
     {
         Menu,
-        Wave,
-        BossWave,
-        Loss
+        Game,
+        Boss,
+        Safe
     }
     public struct Position(double x, double y)
     {

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using erpeg.Classes;
+
 namespace erpeg.Classes
 {
     internal abstract class Entity

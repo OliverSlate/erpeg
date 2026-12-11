@@ -6,7 +6,10 @@
         xmlns:local="clr-namespace:erpeg"
         mc:Ignorable="d"
         Title="MainWindow" Height="896" Width="1600"
-        FontFamily="Resources/Fonts/#Chelsea mARKET">
+        FontFamily="Resources/Fonts/#Chelsea Market"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <Style x:Key="MenuButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#66000000" />
@@ -34,14 +37,17 @@
     <Grid>
         <Grid x:Name="Menu" Visibility="Visible">
             <Grid.Background>
-                <ImageBrush ImageSource="/Resources/background.png"/>
+                <ImageBrush ImageSource="Resources/background.png"/>
             </Grid.Background>
             <TextBlock Foreground="#FFD8D8D8" FontSize="72" Margin="64,64,0,0">ULTIMATE RPG GAME</TextBlock>
-            <StackPanel Width="400" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="64,0,0,0">
-                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Play</Button>
-                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Options</Button>
-                <Button Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10">Quit</Button>
+            <StackPanel x:Name="MenuButtons" Width="400" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="64,0,0,0">
+                <Button x:Name="Play" Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10" Click="Play_Click">Play</Button>
+                <Button x:Name="Options" Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10" Click="Options_Click">Options</Button>
+                <Button x:Name="Quit" Height="100" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,10" Click="Quit_Click">Quit</Button>
             </StackPanel>
+            <Grid x:Name="OptionsGrid" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1100" Height="600" Visibility="Hidden">
+                <TextBlock FontSize="72">Testicle</TextBlock>
+            </Grid>
         </Grid>
         <Grid x:Name="Game">
             <Canvas x:Name="GameCanvas" Background="#242424" Visibility="Hidden"></Canvas>

@@ -49,5 +49,18 @@ namespace erpeg
         }
         private void OnKeyDown(object sender, KeyEventArgs e) => keysDown.Add(e.Key);
         private void OnKeyUp(object sender, KeyEventArgs e) => keysDown.Remove(e.Key);
+
+        private void Quit_Click(object sender, RoutedEventArgs e) => this.Close();
+
+        private void Options_Click(object sender, RoutedEventArgs e)
+        {
+            MenuButtons.Visibility = Visibility.Hidden;
+            OptionsGrid.Visibility = Visibility.Visible;
+        }
+
+        private void Play_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
